@@ -1,0 +1,63 @@
+body {
+    font-family: Arial;
+    background: white;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+.logo {
+    width: 90px;
+    margin-top: 20px;
+}
+
+.header h1 {
+    color: #F47B20;
+}
+
+.header p {
+    color: #1B5E20;
+}
+
+.box {
+    width: 330px;
+    margin: 25px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 2px solid #F47B20;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    border: 2px solid #F47B20;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #1B5E20;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #F47B20;
+}
+
+.back a {
+    color: #1B5E20;
+    text-decoration: none;
+}
+
+#msg {
+    margin-top: 12px;
+    font-weight: bold;
+}

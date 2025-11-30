@@ -1,0 +1,68 @@
+ body {
+    font-family: Arial;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+}
+
+.logo {
+    width: 90px;
+    margin-top: 15px;
+}
+
+.header h1 {
+    color: #F47B20;
+}
+
+.header p {
+    color: #1B5E20;
+    margin-bottom: 10px;
+}
+
+.camera-box {
+    position: relative;
+    width: 300px;
+    height: 350px;
+    margin: 20px auto;
+    border: 3px solid #F47B20;
+    border-radius: 10px;
+    overflow: hidden;
+    background: black;
+}
+
+#camera {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scan-frame {
+    position: absolute;
+    top: 50px;
+    left: 35px;
+    width: 230px;
+    height: 250px;
+    border: 3px solid #541b5e;
+    border-radius: 10px;
+}
+
+.verify-btn {
+    background: #271b5e;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.verify-btn:hover {
+    background: #F47B20;
+}
+
+.back a {
+    text-decoration: none;
+    color: #1B5E20;
+    font-size: 16px;
+}

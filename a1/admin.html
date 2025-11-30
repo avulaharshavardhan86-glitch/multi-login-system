@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Panel — Mess Feedback</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <header class="admin-header">
+    <div class="brand">
+     
+      <div>
+        <h1>Mess Feedback — Admin</h1>
+        <p class="subtitle">Manage ratings, complaints, photos & reports</p>
+      </div>
+    </div>
+    <div class="admin-actions">
+      <span id="admin-name">Admin</span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <aside class="sidebar">
+      <nav>
+        <a href="admin.html" class="active">Dashboard</a>
+        <a href="view_ratings.html">View Ratings</a>
+        <a href="view_complaints.html">View Complaints</a>
+        <a href="view_photos_admin.html">Uploaded Photos</a>
+        <a href="report.html">Reports</a>
+      </nav>
+    </aside>
+
+    <section class="content" id="content">
+      <!-- Dashboard cards -->
+      <div class="cards">
+        <div class="card">
+          <h3 id="totalRatings">—</h3>
+          <p>Total Ratings</p>
+        </div>
+        <div class="card">
+          <h3 id="totalComplaints">—</h3>
+          <p>Total Complaints</p>
+        </div>
+        <div class="card">
+          <h3 id="todayPhotos">—</h3>
+          <p>Photos Today</p>
+        </div>
+        <div class="card">
+          <h3 id="hostelTop">—</h3>
+          <p>Top Hostel (This Week)</p>
+        </div>
+      </div>
+
+      <hr>
+
+      <h2>Recent Complaints</h2>
+      <div id="recentComplaints" class="list"></div>
+
+      <h2 style="margin-top:18px">Recent Ratings</h2>
+      <div id="recentRatings" class="list"></div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+  <a href="admin_view_rating.html">View Ratings</a>
+<a href="admin_view_complaints.html">View Complaints</a>
+<a href="admin_view_photos.html">Uploaded Photos</a>
+<a href="admin_report.html">Reports</a>
+
+</body>
+</html>

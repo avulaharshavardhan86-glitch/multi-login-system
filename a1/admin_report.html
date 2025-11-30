@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reports</title>
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+  <div class="admin-header">
+    <div class="brand"><div><h1>Reports</h1><p class="subtitle">Generate daily / weekly / monthly reports</p></div></div>
+  </div>
+
+  <main style="padding:18px">
+    <div style="max-width:900px;margin:auto;background:white;padding:18px;border-radius:8px;border:2px solid #F47B20">
+      <label>Select Report Type:</label>
+      <select id="reportType"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+
+      <label>From:</label><input id="from" type="date">
+      <label>To:</label><input id="to" type="date">
+
+      <div style="margin-top:12px">
+        <button onclick="generateReport()">Generate Report</button>
+        <button onclick="downloadPDF()" style="margin-left:8px">Download PDF</button>
+      </div>
+
+      <h3 style="margin-top:18px">Preview</h3>
+      <div id="reportPreview" style="min-height:120px"></div>
+    </div>
+  </main>
+
+  <script>
+    async function generateReport(){
+      const type = document.getElementById("reportType").value;
+      const from = document.getElementById("from").value;
+      const to = document.getElementById("to").value;
+      // fetch server side
+      try{
+        const res = await fetch(`/api/reports?type=${type}&from=${from}&to=${to}`);
+        const j = await res.json();
+        document.getElementById("reportPreview").innerText = JSON.stringify(j,null,2);
+      }catch(e){
+        document.getElementById("reportPreview").innerText = "Demo report: No server running.";
+      }
+    }
+    function downloadPDF(){
+      alert("Export to PDF will be implemented on server-side or using client-side js (jsPDF).");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>View Ratings</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-header">
+    <div class="brand">
+    
+      <div><h1>View Ratings</h1><p class="subtitle">All student ratings</p></div>
+    </div>
+  </div>
+
+  <main style="padding:18px">
+    <div style="max-width:1100px;margin:auto">
+      <table id="ratingsTable" style="width:100%;border-collapse:collapse">
+        <thead style="background:#F47B20;color:#fff">
+          <tr><th>Reg No</th><th>Hostel</th><th>Meal</th><th>Star</th><th>Taste</th><th>Spice</th><th>Date</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="ratingsBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    async function loadRatings(){
+      try{
+        const res = await fetch('/api/ratings');
+        const arr = await res.json();
+        render(arr);
+      }catch(e){
+        // demo rows
+        render([{reg_no:"12527373",hostel:"BH-1",meal:"Lunch",star:4,taste:4,spice:3,date:"2025-01-10"}]);
+      }
+    }
+    function render(list){
+      const tb = document.getElementById("ratingsBody");
+      tb.innerHTML = "";
+      list.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.reg_no}</td><td>${r.hostel}</td><td>${r.meal}</td><td>${r.star}</td><td>${r.taste}</td><td>${r.spice}</td><td>${r.date}</td>
+          <td><button onclick='deleteRating("${r.id||""}")'>Delete</button></td>`;
+        tb.appendChild(tr);
+      });
+    }
+    async function deleteRating(id){
+      if(!confirm("Delete rating?")) return;
+      await fetch(`/api/ratings/${id}`,{method:"DELETE"});
+      loadRatings();
+    }
+    loadRatings();
+  </script>
+</body>
+</html>

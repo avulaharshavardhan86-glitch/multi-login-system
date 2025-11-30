@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LPU Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="login-header">
+        
+        <h1>Mess Feedback System</h1>
+        <h2>Login Portal</h2>
+    </div>
+
+    <div class="login-box">
+        <h3>Select Login Method</h3>
+
+        <div class="login-methods">
+            <button onclick="showIDForm()">ID & Password</button>
+            <button onclick="goFace()">Face Login</button>
+            <button onclick="goPIN()">Secure PIN</button>
+            <button onclick="goOTP()">OTP Login</button>
+        </div>
+
+        <div id="id-login">
+            <label>User ID:</label>
+            <input type="text" id="userid" placeholder="Enter ID">
+
+            <label>Password:</label>
+            <input type="password" id="password" placeholder="Enter Password">
+
+            <button onclick="loginUser()">Login</button>
+
+            <p><a href="forgot.html">Forgot your password?</a></p>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+    <button onclick="loginUser()">Login</button> 
+     <!-- <a href="face_login.html">Face Login</a>
+<a href="pin_login.html">Secure PIN</a>
+<a href="otp_login.html">OTP Login</a>
+<a href="forgot_password.html">Forgot password?</a> -->
+
+</body>
+</html>

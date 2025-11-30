@@ -1,0 +1,69 @@
+body {
+    font-family: Arial;
+    background: white;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    width: 90px;
+    margin-top: 20px;
+}
+
+.header h1 {
+    color: #F47B20;
+}
+
+.header p {
+    color: #1B5E20;
+}
+
+/* OTP Boxes */
+.otp-container {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.otp {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    border: 2px solid #F47B20;
+    text-align: center;
+    border-radius: 8px;
+}
+
+/* Buttons */
+button {
+    margin-top: 25px;
+    width: 200px;
+    padding: 12px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+}
+
+#verifyBtn {
+    background: #1B5E20;
+    color: white;
+}
+
+#verifyBtn:hover {
+    background: #F47B20;
+}
+
+.resend {
+    background: #cccccc;
+    color: #000;
+    margin-top: 15px;
+}
+
+.back a {
+    color: #1B5E20;
+    text-decoration: none;
+    font-size: 16px;
+}

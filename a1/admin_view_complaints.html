@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>View Complaints</title>
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+  <div class="admin-header">
+    <div class="brand"><div><h1>Complaints</h1></div></div>
+  </div>
+
+  <main style="padding:18px">
+    <div style="max-width:1100px;margin:auto">
+      <table style="width:100%;border-collapse:collapse">
+        <thead style="background:#F47B20;color:#fff"><tr><th>Reg No</th><th>Hostel</th><th>Message</th><th>Date</th><th>Photo</th><th>Actions</th></tr></thead>
+        <tbody id="complaintBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    async function loadComplaints(){
+      try{
+        const res = await fetch('/api/complaints');
+        const arr = await res.json();
+        render(arr);
+      }catch(e){
+        render([{reg_no:"12527373",hostel:"BH-1",message:"Rice stale",date:"2025-01-10",photo:null}]);
+      }
+    }
+    function render(list){
+      const tb = document.getElementById("complaintBody"); tb.innerHTML="";
+      list.forEach(c=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${c.reg_no}</td><td>${c.hostel}</td><td>${c.message}</td><td>${c.date}</td>
+          <td>${c.photo? `<a href="${c.photo}" target="_blank">View</a>` : "-"}</td>
+          <td><button onclick='resolve("${c.id||""}")'>Resolve</button> <button onclick='del("${c.id||""}")'>Delete</button></td>`;
+        tb.appendChild(tr);
+      });
+    }
+    async function resolve(id){ await fetch(`/api/complaints/${id}/resolve`,{method:'POST'}); loadComplaints(); }
+    async function del(id){ if(!confirm("Delete?"))return; await fetch(`/api/complaints/${id}`,{method:'DELETE'}); loadComplaints();}
+    loadComplaints();
+  </script>
+</body>
+</html>

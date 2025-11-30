@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Login</title>
+    <link rel="stylesheet" href="otp.css">
+</head>
+
+<body>
+
+    <div class="header">
+       
+        <h1>OTP Verification</h1>
+        <p>A 6-digit OTP has been sent to your registered email.</p>
+    </div>
+
+    <!-- OTP INPUT BOXES -->
+    <div class="otp-container">
+        <input maxlength="1" class="otp" id="o1">
+        <input maxlength="1" class="otp" id="o2">
+        <input maxlength="1" class="otp" id="o3">
+        <input maxlength="1" class="otp" id="o4">
+        <input maxlength="1" class="otp" id="o5">
+        <input maxlength="1" class="otp" id="o6">
+    </div>
+
+    <p id="timer">Resend OTP in <b>30</b> sec</p>
+
+    <button id="verifyBtn" onclick="submitOTP()">Verify OTP</button>
+
+    <button id="resendBtn" class="resend" onclick="resendOTP()" disabled>
+        Resend OTP
+    </button>
+
+    <p class="back"><a href="login.html">← Back to Login</a></p>
+
+    <script src="otp.js"></script>
+</body>
+</html>

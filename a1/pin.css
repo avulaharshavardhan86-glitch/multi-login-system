@@ -1,0 +1,71 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    background: white;
+    margin: 0;
+    padding: 0;
+}
+
+.logo {
+    width: 90px;
+    margin-top: 15px;
+}
+
+.header h1 {
+    color: #F47B20;
+}
+
+.header p {
+    color: #1B5E20;
+}
+
+.pin-container {
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.pin {
+    width: 45px;
+    height: 45px;
+    font-size: 22px;
+    text-align: center;
+    border: 2px solid #F47B20;
+    border-radius: 8px;
+}
+
+.keypad {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 70px);
+    gap: 15px;
+    justify-content: center;
+}
+
+.keypad button {
+    height: 60px;
+    font-size: 22px;
+    border-radius: 10px;
+    border: 2px solid #1B5E20;
+    background: white;
+    cursor: pointer;
+}
+
+.keypad button:hover {
+    background: #F47B20;
+    color: white;
+}
+
+.del {
+    background: #ffdddd;
+}
+.ok {
+    background: #1B5E20;
+    color: white;
+}
+
+.back a {
+    color: #1B5E20;
+    text-decoration: none;
+}

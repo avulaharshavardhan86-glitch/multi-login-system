@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uploaded Photos</title>
+<link rel="stylesheet" href="admin.css"></head>
+<body>
+  <div class="admin-header">
+    <div class="brand"><div><h1>Uploaded Photos (Student Proof)</h1></div></div>
+  </div>
+
+  <main style="padding:18px">
+    <div class="photo-grid" id="photosGrid" style="max-width:1100px;margin:auto"></div>
+  </main>
+
+  <script>
+    async function loadPhotos(){
+      try{
+        const res = await fetch('/api/photos');
+        const arr = await res.json();
+        render(arr);
+      }catch(e){
+        render([{url:"sample1.jpg",comment:"Undercooked",reg_no:"12527373",date:"2025-01-10"}]);
+      }
+    }
+    function render(list){
+      const grid = document.getElementById("photosGrid"); grid.innerHTML="";
+      list.forEach(p=>{
+        const div = document.createElement("div");
+        div.className = "card";
+        div.style.textAlign="center";
+        div.innerHTML = `<img src="${p.url}" style="width:100%;height:140px;object-fit:cover;border-radius:8px"><div style="padding:8px"><strong>${p.reg_no}</strong><div style="font-size:13px;color:#666">${p.comment||''}</div><div style="margin-top:8px"><button onclick='del("${p.id||''}")' class="danger">Delete</button></div></div>`;
+        grid.appendChild(div);
+      });
+    }
+    async function del(id){ if(!confirm("Delete photo?")) return; await fetch(`/api/photos/${id}`,{method:"DELETE"}); loadPhotos();}
+    loadPhotos();
+  </script>
+</body>
+</html>

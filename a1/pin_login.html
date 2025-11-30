@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure PIN Login</title>
+    <link rel="stylesheet" href="pin.css">
+</head>
+
+<body>
+
+    <div class="header">
+       
+        <h1>Secure PIN Login</h1>
+        <p>Enter your 6-digit PIN</p>
+    </div>
+
+    <div class="pin-container">
+        <input maxlength="1" class="pin" id="p1">
+        <input maxlength="1" class="pin" id="p2">
+        <input maxlength="1" class="pin" id="p3">
+        <input maxlength="1" class="pin" id="p4">
+        <input maxlength="1" class="pin" id="p5">
+        <input maxlength="1" class="pin" id="p6">
+    </div>
+
+    <div class="keypad">
+        <button onclick="pressNum(1)">1</button>
+        <button onclick="pressNum(2)">2</button>
+        <button onclick="pressNum(3)">3</button>
+
+        <button onclick="pressNum(4)">4</button>
+        <button onclick="pressNum(5)">5</button>
+        <button onclick="pressNum(6)">6</button>
+
+        <button onclick="pressNum(7)">7</button>
+        <button onclick="pressNum(8)">8</button>
+        <button onclick="pressNum(9)">9</button>
+
+        <button onclick="deleteNum()" class="del">⌫</button>
+        <button onclick="pressNum(0)">0</button>
+        <button onclick="submitPIN()" class="ok">✔</button>
+    </div>
+
+    <p class="back"><a href="login.html">← Back to Login</a></p>
+
+    <script src="pin.js"></script>
+</body>
+</html>

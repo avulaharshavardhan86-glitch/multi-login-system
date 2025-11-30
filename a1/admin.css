@@ -1,0 +1,71 @@
+/* Admin Panel styles — LPU theme */
+:root{
+  --orange:#F47B20;
+  --green:#1B5E20;
+  --white:#fff;
+  --muted:#f5f5f5;
+  --card-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, Arial, Helvetica, sans-serif;
+  background:var(--muted);
+  color:#111;
+}
+
+.admin-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 22px;
+  background: white;
+  border-bottom:4px solid var(--orange);
+}
+
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:64px;height:auto;object-fit:contain}
+.brand h1{margin:0;color:var(--orange);font-size:20px}
+.subtitle{margin:0;color:var(--green);font-size:13px}
+
+.admin-actions{display:flex;align-items:center;gap:12px}
+.admin-actions #admin-name{font-weight:600}
+.admin-actions button{
+  background:var(--green);color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer
+}
+.admin-actions button:hover{background:var(--orange)}
+
+/* layout */
+.admin-main{display:flex;min-height:calc(100vh - 74px)}
+.sidebar{
+  width:220px;background:white;border-right:1px solid #eee;padding:18px 12px;
+}
+.sidebar nav a{
+  display:block;padding:10px 12px;margin:6px 0;border-radius:8px;text-decoration:none;color:#1B5E20;font-weight:600;
+}
+.sidebar nav a.active, .sidebar nav a:hover{background:var(--orange);color:white}
+
+.content{flex:1;padding:20px 28px;}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:18px}
+.card{background:white;padding:18px;border-radius:12px;box-shadow:var(--card-shadow);text-align:center}
+.card h3{margin:0;font-size:28px;color:var(--green)}
+.card p{margin:6px 0 0;color:#666}
+
+/* lists */
+.list{display:flex;flex-direction:column;gap:12px}
+.item{background:#fff;padding:12px;border-radius:8px;border-left:4px solid var(--orange);display:flex;justify-content:space-between;align-items:center}
+.item .meta{font-size:13px;color:#444}
+.item .actions button{margin-left:8px;padding:8px 10px;border-radius:6px;border:none;cursor:pointer}
+.item .actions .danger{background:#ff6b6b;color:white}
+.item .actions .ok{background:var(--green);color:white}
+
+/* responsive */
+@media(max-width:900px){
+  .admin-main{flex-direction:column}
+  .sidebar{width:100%;display:flex;overflow:auto}
+  .sidebar nav a{display:inline-block;margin-right:8px}
+  .content{padding:12px}
+}
